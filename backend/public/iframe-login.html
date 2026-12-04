@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Embedded sign-in test | PrivacyLens</title>
+    <link rel="stylesheet" href="/assets/iframe-login.css">
+    <script src="/assets/iframe-login.js" defer></script>
+</head>
+<body>
+    <main class="frame-card">
+        <div class="frame-heading">
+            <span class="frame-mark">↗</span>
+            <span><small>EMBEDDED PROVIDER</small><strong>Secure sign in</strong></span>
+        </div>
+        <form id="frameForm">
+            <label for="frameEmail">Account email</label>
+            <input id="frameEmail" name="userEmail" type="text" inputmode="email" placeholder="you@example.com" autocomplete="username">
+            <label for="framePassword">Account password</label>
+            <input id="framePassword" name="accountPassword" type="password" placeholder="Your password" autocomplete="current-password">
+            <button type="submit">Continue securely <span>→</span></button>
+            <p id="frameNotice" role="status" hidden>Checked locally. Nothing was submitted.</p>
+        </form>
+        <footer><span></span> Embedded frame · local test only</footer>
+    </main>
+</body>
+</html>

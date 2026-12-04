@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111d">
+    <title>PrivacyLens | Detection Lab</title>
+    <link rel="stylesheet" href="/assets/test-page.css">
+    <script src="/assets/test-page.js" defer></script>
+</head>
+<body>
+    <div class="page-glow page-glow-a" aria-hidden="true"></div>
+    <div class="page-glow page-glow-b" aria-hidden="true"></div>
+    <div class="shell">
+        <header class="topbar">
+            <a class="brand" href="/test-page" aria-label="PrivacyLens Detection Lab home">
+                <span class="brand-mark"><span></span></span>
+                <span class="brand-copy">
+                    <strong>PrivacyLens</strong>
+                    <small>DETECTION LAB <i></i> LOCAL SANDBOX</small>
+                </span>
+            </a>
+            <form class="site-search" role="search" aria-label="Demo site search">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" role="searchbox" placeholder="Search this demo" aria-label="Search this demo">
+                <kbd>/</kbd>
+            </form>
+            <div class="top-state"><span></span> All systems local</div>
+        </header>
+
+        <main>
+            <section class="intro">
+                <div class="intro-copy">
+                    <div class="eyebrow"><span class="eyebrow-line"></span> PRIVACYLENS · INTERACTIVE TEST ENVIRONMENT</div>
+                    <h1>See what a form<br><span>reveals about you.</span></h1>
+                    <p>Explore realistic sign-in and identity flows. PrivacyLens inspects field metadata locally—never the values you type.</p>
+                    <div class="intro-points">
+                        <span><i class="check">✓</i> Values are never submitted</span>
+                        <span><i class="check">✓</i> Runs entirely on this device</span>
+                    </div>
+                </div>
+                <aside class="scan-card">
+                    <div class="scan-orb"><span>◈</span></div>
+                    <div class="scan-card-copy">
+                        <span class="eyebrow">LIVE DETECTION</span>
+                        <strong>Test the hard cases</strong>
+                        <p>Dynamic forms · Shadow DOM · Embedded frames</p>
+                    </div>
+                    <span class="scan-pulse" aria-label="Ready"></span>
+                </aside>
+            </section>
+
+            <section class="lab-layout" aria-label="PrivacyLens test forms">
+                <div class="form-panel glass-panel">
+                    <div class="panel-top">
+                        <div>
+                            <span class="eyebrow">FORM PLAYGROUND</span>
+                            <h2>Choose a scenario</h2>
+                        </div>
+                        <span class="local-chip"><span></span> LOCAL ONLY</span>
+                    </div>
+
+                    <div class="scenario-tabs" role="tablist" aria-label="Form scenarios">
+                        <button class="scenario-tab" type="button" role="tab" data-mode="login" aria-selected="true">
+                            <span class="tab-icon">↗</span><span><strong>Sign in</strong><small>Returning user</small></span>
+                        </button>
+                        <button class="scenario-tab" type="button" role="tab" data-mode="signup" aria-selected="false">
+                            <span class="tab-icon">✳</span><span><strong>Create account</strong><small>New profile</small></span>
+                        </button>
+                        <button class="scenario-tab" type="button" role="tab" data-mode="kyc" aria-selected="false">
+                            <span class="tab-icon">⌑</span><span><strong>Identity check</strong><small>Full KYC flow</small></span>
+                        </button>
+                    </div>
+
+                    <div class="form-heading">
+                        <span class="eyebrow" id="formEyebrow">WELCOME BACK</span>
+                        <h3 id="formTitle">Sign in to your account</h3>
+                        <p id="formSubtitle">Use your email, phone, or username to continue.</p>
+                    </div>
+
+                    <div class="form-notice" id="formNotice" role="status" aria-live="polite" hidden>
+                        <span>✓</span><p>Your demo was checked locally. No information was sent.</p>
+                    </div>
+
+                    <form id="loginForm" class="scenario-form" data-mode="login" autocomplete="on">
+                        <div class="field">
+                            <label for="loginIdentifier">Email or phone</label>
+                            <input id="loginIdentifier" name="login" type="text" inputmode="email" autocomplete="username" placeholder="name@example.com or +1 555…" aria-describedby="loginHelp">
+                            <small id="loginHelp" class="field-help">You can use either identifier.</small>
+                        </div>
+                        <div class="field">
+                            <div class="label-row"><label for="loginPassword">Password</label><a href="#reset">Forgot password?</a></div>
+                            <div class="input-wrap">
+                                <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+                                <button class="reveal-button" type="button" data-reveal="loginPassword" aria-label="Show password">Show</button>
+                            </div>
+                        </div>
+                        <label class="check-row"><input type="checkbox" name="remember_me"><span class="custom-check"></span><span>Keep me signed in on this device</span></label>
+                        <button class="submit-button" type="submit">Continue securely <span aria-hidden="true">→</span></button>
+                        <p class="form-footnote"><span class="lock-icon">⌑</span> Demo only. Please don’t enter real credentials.</p>
+                    </form>
+
+                    <form id="signupForm" class="scenario-form" data-mode="signup" autocomplete="on" hidden>
+                        <div class="two-col">
+                            <div class="field">
+                                <label for="signupFirstName">First name</label>
+                                <input id="signupFirstName" name="first_name" type="text" autocomplete="given-name" placeholder="Alex">
+                            </div>
+                            <div class="field">
+                                <label for="signupLastName">Last name</label>
+                                <input id="signupLastName" name="last_name" type="text" autocomplete="family-name" placeholder="Morgan">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="signupEmail">Work email</label>
+                            <input id="signupEmail" name="emailAddress" type="text" inputmode="email" autocomplete="email" placeholder="alex@company.com">
+                        </div>
+                        <div class="field">
+                            <label for="signupPhone">Mobile number</label>
+                            <input id="signupPhone" name="mobileNumber" type="text" inputmode="numeric" autocomplete="tel" placeholder="+1 555 010 2040">
+                        </div>
+                        <div class="field">
+                            <label for="signupPassword">Create password</label>
+                            <div class="input-wrap">
+                                <input id="signupPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="At least 12 characters">
+                                <button class="reveal-button" type="button" data-reveal="signupPassword" aria-label="Show password">Show</button>
+                            </div>
+                            <div class="strength-meter"><span></span><span></span><span></span><span></span><small>Use a unique password</small></div>
+                        </div>
+                        <label class="check-row"><input type="checkbox" name="terms"><span class="custom-check"></span><span>I agree to the demo terms and privacy notice</span></label>
+                        <button class="submit-button" type="submit">Create demo account <span aria-hidden="true">→</span></button>
+                        <p class="form-footnote"><span class="lock-icon">⌑</span> Demo only. No account will be created.</p>
+                    </form>
+
+                    <form id="kycForm" class="scenario-form" data-mode="kyc" autocomplete="on" hidden>
+                        <div class="step-progress" aria-label="Step 1 of 2">
+                            <span class="step-active"></span><span></span><small>STEP 1 OF 2 · BASIC DETAILS</small>
+                        </div>
+                        <div class="two-col">
+                            <div class="field">
+                                <label for="kycFirstName">Legal first name</label>
+                                <input id="kycFirstName" name="first_name" type="text" autocomplete="given-name" placeholder="As on your ID">
+                            </div>
+                            <div class="field">
+                                <label for="kycLastName">Legal surname</label>
+                                <input id="kycLastName" name="surname" type="text" autocomplete="family-name" placeholder="As on your ID">
+                            </div>
+                        </div>
+                        <div class="two-col">
+                            <div class="field">
+                                <label for="kycBirthDate">Date of birth</label>
+                                <input id="kycBirthDate" name="dateOfBirth" type="text" inputmode="numeric" autocomplete="bday" placeholder="DD / MM / YYYY">
+                            </div>
+                            <div class="field">
+                                <label for="kycPhone">Mobile number</label>
+                                <input id="kycPhone" name="mobileNumber" type="text" inputmode="numeric" autocomplete="tel" placeholder="Your mobile number">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="kycEmail">Contact email</label>
+                            <input id="kycEmail" name="emailAddress" type="text" inputmode="email" autocomplete="email" placeholder="you@example.com">
+                        </div>
+                        <div class="field">
+                            <label for="kycAadhaar">Aadhaar number</label>
+                            <input id="kycAadhaar" name="aadhaarNumber" type="text" placeholder="Demo value only">
+                        </div>
+                        <div class="field">
+                            <label for="kycPan">PAN number</label>
+                            <input id="kycPan" name="panNumber" type="text" placeholder="Demo value only">
+                        </div>
+                        <div class="field">
+                            <label for="kycAddress">Residential address</label>
+                            <input id="kycAddress" name="streetAddress" type="text" autocomplete="street-address" placeholder="Street address">
+                        </div>
+                        <div class="two-col">
+                            <div class="field">
+                                <label for="kycPostal">Postal / PIN code</label>
+                                <input id="kycPostal" name="postalCode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="Postal code">
+                            </div>
+                            <div class="field">
+                                <label for="kycIfsc">Bank IFSC code</label>
+                                <input id="kycIfsc" name="ifscCode" type="text" placeholder="e.g. ABCD0123456">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="kycBankAccount">Bank account number</label>
+                            <input id="kycBankAccount" name="bankAccountNumber" type="text" inputmode="numeric" placeholder="Demo value only">
+                        </div>
+                        <div class="field">
+                            <label for="kycOtp">Verification code</label>
+                            <input id="kycOtp" name="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit one-time code">
+                        </div>
+                        <div class="field">
+                            <label for="kycSecurityQuestion">Security question</label>
+                            <input id="kycSecurityQuestion" name="securityQuestion" type="text" placeholder="Your first school">
+                        </div>
+                        <button class="submit-button" type="submit">Review demo details <span aria-hidden="true">→</span></button>
+                        <p class="form-footnote"><span class="lock-icon">⌑</span> Never enter real identity or banking details.</p>
+                    </form>
+                </div>
+
+                <aside class="side-column">
+                    <section class="insight-card glass-panel">
+                        <div class="insight-heading">
+                            <span class="insight-icon">◈</span>
+                            <div><span class="eyebrow">WHAT PRIVACYLENS SEES</span><h2>Signals, not secrets.</h2></div>
+                        </div>
+                        <p>Only field structure and labels are inspected. Typed values are never read or sent.</p>
+                        <div class="signal-list">
+                            <div><span class="signal-indicator signal-high"></span><span>Password / identity</span><b>HIGH</b></div>
+                            <div><span class="signal-indicator signal-medium"></span><span>Email / address</span><b>MEDIUM</b></div>
+                            <div><span class="signal-indicator signal-neutral"></span><span>Generic field</span><b>LOW</b></div>
+                        </div>
+                        <div class="privacy-seal"><span>✓</span><span><strong>Local-first by design</strong><small>No form values leave this page</small></span></div>
+                    </section>
+
+                    <section class="edge-card glass-panel">
+                        <div class="edge-title"><span class="eyebrow">EDGE-CASE FIXTURES</span><span class="fixture-count">02</span></div>
+                        <h2>Go beyond a basic form</h2>
+                        <p>Load real browser components to exercise deeper detection paths.</p>
+                        <button class="fixture-button" id="shadowToggle" type="button" aria-expanded="false">
+                            <span class="fixture-icon">◌</span>
+                            <span><strong>Open Shadow DOM</strong><small>Attach a live custom component</small></span>
+                            <span class="fixture-arrow">＋</span>
+                        </button>
+                        <div id="shadowFixture" class="fixture-host" hidden></div>
+                        <button class="fixture-button" id="frameToggle" type="button" aria-expanded="false">
+                            <span class="fixture-icon frame-icon">▣</span>
+                            <span><strong>Embedded sign-in</strong><small>Scan a separate iframe document</small></span>
+                            <span class="fixture-arrow">＋</span>
+                        </button>
+                        <div id="frameFixture" class="fixture-host" hidden></div>
+                    </section>
+
+                    <div class="tip-card"><span>✦</span><p><strong>Tip</strong> Click a field card in the extension popup to scroll to and highlight that exact field.</p></div>
+                </aside>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>PrivacyLens Detection Lab</span>
+            <span>Metadata-only inspection <i></i> No submission</span>
+            <a href="/api/health">Backend status ↗</a>
+        </footer>
+    </div>
+</body>
+</html>

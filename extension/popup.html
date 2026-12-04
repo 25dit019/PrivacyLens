@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrivacyLens</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="container">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo"><span></span></div>
+                <div>
+                    <h1>PrivacyLens</h1>
+                    <p>LOCAL PRIVACY INTELLIGENCE</p>
+                </div>
+            </div>
+            <span class="shield" aria-hidden="true">◈</span>
+        </header>
+
+        <section class="site-card">
+            <div class="site-icon">⌁</div>
+            <div class="site-meta">
+                <span class="eyebrow">CURRENT SITE</span>
+                <strong id="siteDomain">Checking page…</strong>
+            </div>
+            <span id="contextPill" class="context-pill context-clean">CLEAN PAGE</span>
+        </section>
+
+        <section class="status-card">
+            <span class="status-dot"></span>
+            <span id="statusText">Connecting to page…</span>
+        </section>
+
+        <section class="monitor-card">
+            <div>
+                <strong>Auto-Monitor All Pages</strong>
+                <span>Scan login and form fields as pages change</span>
+            </div>
+            <label class="switch" aria-label="Auto-monitor all pages">
+                <input id="autoMonitorToggle" type="checkbox">
+                <span class="switch-track"></span>
+            </label>
+        </section>
+
+        <section class="actions">
+            <button id="scanBtn" class="primary"><span>◉</span> Scan this page</button>
+            <button id="stopBtn" class="secondary" disabled>Stop monitoring</button>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>FIELDS DETECTED</span>
+                <strong id="totalFields">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>SENSITIVE FIELDS</span>
+                <strong id="candidates">0</strong>
+            </div>
+        </section>
+
+        <section class="exposure-card">
+            <div class="section-heading">
+                <div><span class="eyebrow">EXPOSURE PROFILE</span><h2>Risk distribution</h2></div>
+                <strong id="exposureValue">0%</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Sensitive field exposure" aria-valuemin="0" aria-valuemax="100">
+                <span id="exposureBar" aria-valuenow="0"></span>
+            </div>
+            <div class="risk-legend">
+                <span><i class="risk-dot high-dot"></i>High <b id="highRisk">0</b></span>
+                <span><i class="risk-dot medium-dot"></i>Medium <b id="mediumRisk">0</b></span>
+            </div>
+        </section>
+
+        <section class="field-section">
+            <div class="field-title">
+                <div><span class="eyebrow">PAGE INTELLIGENCE</span><h2>Detected fields</h2></div>
+                <span id="fieldCount" class="count-pill">0</span>
+            </div>
+            <div class="filters" role="tablist" aria-label="Filter detected fields">
+                <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button class="filter" data-filter="high" role="tab" aria-selected="false">High</button>
+                <button class="filter" data-filter="medium" role="tab" aria-selected="false">Medium</button>
+            </div>
+            <div id="fieldList" aria-live="polite">
+                <p class="empty">No scan performed yet.</p>
+            </div>
+        </section>
+
+        <footer><span class="footer-mark">◈</span> Analysis stays on your device</footer>
+    </main>
+    <script src="popup.js"></script>
+</body>
+</html>

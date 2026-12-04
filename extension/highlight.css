@@ -1,0 +1,52 @@
+/* PrivacyLens — Advanced Field Risk Highlights */
+
+.pl-risk-high {
+    outline: 2px solid rgba(239, 68, 68, 0.92) !important;
+    outline-offset: 2px !important;
+    box-shadow:
+        0 0 0 4px rgba(239, 68, 68, 0.16),
+        0 0 14px rgba(239, 68, 68, 0.28) !important;
+    transition: outline-color 0.2s ease, box-shadow 0.25s ease !important;
+}
+
+.pl-risk-medium {
+    outline: 2px solid rgba(245, 158, 11, 0.9) !important;
+    outline-offset: 2px !important;
+    box-shadow:
+        0 0 0 4px rgba(245, 158, 11, 0.14),
+        0 0 12px rgba(245, 158, 11, 0.22) !important;
+    transition: outline-color 0.2s ease, box-shadow 0.25s ease !important;
+}
+
+@keyframes pl-ping-glow {
+    0% {
+        box-shadow:
+            0 0 0 2px rgba(56, 189, 248, 0.95),
+            0 0 0 8px rgba(56, 189, 248, 0.35),
+            0 0 22px rgba(56, 189, 248, 0.55);
+    }
+    50% {
+        box-shadow:
+            0 0 0 3px rgba(56, 189, 248, 1),
+            0 0 0 14px rgba(56, 189, 248, 0.12),
+            0 0 28px rgba(56, 189, 248, 0.65);
+    }
+    100% {
+        box-shadow:
+            0 0 0 2px rgba(56, 189, 248, 0.95),
+            0 0 0 8px rgba(56, 189, 248, 0.35),
+            0 0 22px rgba(56, 189, 248, 0.55);
+    }
+}
+
+.pl-focus-ping {
+    outline: 2.5px solid #38bdf8 !important;
+    outline-offset: 3px !important;
+    animation: pl-ping-glow 0.75s ease-in-out 2 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pl-focus-ping {
+        animation: none !important;
+    }
+}

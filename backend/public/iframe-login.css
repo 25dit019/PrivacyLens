@@ -1,0 +1,24 @@
+:root {
+    color-scheme: dark;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body { min-width: 250px; margin: 0; padding: 11px; color: #e7f1f5; background: #091522; font-size: 11px; }
+.frame-card { padding: 11px; border: 1px solid rgba(169, 150, 255, .18); border-radius: 10px; background: linear-gradient(145deg, rgba(20, 33, 54, .96), rgba(11, 22, 38, .98)); }
+.frame-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.frame-mark { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid rgba(169, 150, 255, .2); border-radius: 8px; color: #b6a8ff; background: rgba(169, 150, 255, .1); }
+.frame-heading small, .frame-heading strong { display: block; }
+.frame-heading small { color: #8290a9; font-size: 7px; font-weight: 750; letter-spacing: .8px; }
+.frame-heading strong { margin-top: 1px; font-size: 10px; }
+label { display: block; margin: 9px 0 4px; color: #adbdcc; font-size: 8px; }
+input { width: 100%; height: 32px; padding: 0 8px; border: 1px solid rgba(146, 177, 201, .19); border-radius: 7px; outline: 0; color: #eef5f8; background: rgba(3, 10, 20, .58); font: inherit; font-size: 9px; }
+input:focus { border-color: #a996ff; box-shadow: 0 0 0 2px rgba(169, 150, 255, .1); }
+input::placeholder { color: #697f93; }
+button { display: flex; width: 100%; height: 33px; align-items: center; justify-content: center; gap: 7px; margin-top: 11px; border: 1px solid rgba(181, 168, 255, .33); border-radius: 7px; color: #171328; background: linear-gradient(100deg, #b6a8ff, #87cfeb); font: inherit; font-size: 9px; font-weight: 750; cursor: pointer; }
+button span { font-size: 13px; }
+#frameNotice { margin: 7px 0 0; color: #8be0c6; font-size: 8px; text-align: center; }
+footer { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 10px; color: #72869a; font-size: 7px; }
+footer span { width: 5px; height: 5px; border-radius: 50%; background: #65e3c2; }
+[hidden] { display: none !important; }
